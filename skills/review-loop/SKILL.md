@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Review-amend loop on the FINAL deliverable of a task (a document, plan, implementation/diff, whatever the work produced) using the built-in advisor() tool. Review, amend, re-review until the advisor approves or the round budget (default 5, or the number given) runs out; escalate to the user if medium-or-higher concerns remain. Use only when the user asks for /review-loop or explicitly asks for an advisor review loop on a result.
+description: Review-amend loop on the FINAL deliverable of a task (a document, plan, implementation/diff, whatever the work produced) using the built-in advisor() tool. Review, amend, re-review until the advisor approves or the round budget (default 5, or the number given) runs out; escalate to the user if medium-or-higher concerns remain. Use only when the user asks for /review-loop (/review-loop:review-loop as a plugin) or explicitly asks for an advisor review loop on a result.
 argument-hint: "[rounds] [task or command to run first]"
 ---
 
@@ -18,9 +18,9 @@ Arguments: `$ARGUMENTS`
 
 ## 1. Get the deliverable
 
-The review target is always the **final output of the work**, never the `/review-loop` prompt text itself.
+The review target is always the **final output of the work**, never the review-loop prompt text itself.
 
-- **`TASK` non-empty** (wrapper mode): do the task / run the command to completion first, exactly as you would without this skill. If `TASK` starts with `/name`, invoke it via the Skill tool; if that command is not model-invocable, tell the user to run it themselves and then run `/review-loop [N]`. Only once it has produced its final output, continue to step 2.
+- **`TASK` non-empty** (wrapper mode): do the task / run the command to completion first, exactly as you would without this skill. If `TASK` starts with `/name`, invoke it via the Skill tool; if that command is not model-invocable, tell the user to run it themselves and then run `/review-loop:review-loop [N]` (or `/review-loop [N]` if installed as a user skill). Only once it has produced its final output, continue to step 2.
 - **`TASK` empty** (after-the-fact mode): the target is the most recent deliverable already produced in this conversation (by the previous command, skill, or task).
 
 Make it durable and concrete before any review:
@@ -29,7 +29,7 @@ Make it durable and concrete before any review:
 |---|---|
 | Files written/edited | the absolute paths (plus `git diff` of them if in a repo) |
 | Implementation in a repo | the repo path, the diff (uncommitted or range), and the test/build result |
-| Plan / doc / answer that exists only in chat | write it verbatim to `<scratchpad>/review-loop/deliverable.md`; that file is now the source of truth |
+| Plan / doc / answer that exists only in chat | write it verbatim to `<scratchpad>/review-loop/deliverable.md` (scratchpad = the session temp dir, or the system temp dir if none); that file is now the source of truth |
 | Artifact / Claude Doc | its local source file or URL |
 
 If you cannot identify the deliverable or the original requirements unambiguously, ask the user (AskUserQuestion) before spending any round.

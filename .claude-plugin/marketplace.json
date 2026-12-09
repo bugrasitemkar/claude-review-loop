@@ -1,0 +1,14 @@
+{
+  "name": "claude-review-loop",
+  "description": "Marketplace for the review-loop Claude Code plugin",
+  "owner": {
+    "name": "Bugra Sitemkar"
+  },
+  "plugins": [
+    {
+      "name": "review-loop",
+      "source": "./",
+      "description": "Advisor review-amend loop on a task's final deliverable: APPROVE, finish with low concerns, or escalate medium+."
+    }
+  ]
+}

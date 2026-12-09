@@ -1,0 +1,10 @@
+{
+  "name": "review-loop",
+  "version": "0.1.0",
+  "description": "Review-amend loop for Claude Code: the built-in advisor reviews the task's final deliverable, Claude amends, and it repeats until approval or the round budget runs out, escalating medium-or-higher concerns to you.",
+  "author": {
+    "name": "Bugra Sitemkar"
+  },
+  "license": "MIT",
+  "keywords": ["review", "advisor", "review-loop", "quality", "iteration"]
+}
